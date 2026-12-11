@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Propuesta Integral de Indumentaria Escolar — Instituto San Diego (Wilde)</title>
+  <link rel="icon" type="image/png" href="img/escudo-isd.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            isd: {
+              navy: '#0B1E3B',
+              'navy-light': '#142F57',
+              'navy-dark': '#071429',
+              red: '#C8102E',
+              'red-soft': '#FDF2F4',
+              gold: '#C9A227',
+              bg: '#F4F6F9',
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            executive: '0 14px 36px -12px rgba(11, 30, 59, 0.14)',
+            card: '0 6px 24px -6px rgba(11, 30, 59, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Distinguished executive hero backdrop */
+    .hero-pattern {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(200, 16, 46, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(201, 162, 39, 0.10) 0%, transparent 40%),
+        linear-gradient(135deg, #071429 0%, #0B1E3B 55%, #112A50 100%);
+      position: relative;
+    }
+
+    .hero-pattern::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+
+    /* Smooth progress bar transitions */
+    .perf-bar {
+      transition: width 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hydrowick Animated Moisture Flow Keyframes */
+    @keyframes hwTravelUp {
+      0% { transform: translateY(32px); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateY(-48px); opacity: 0; }
+    }
+
+    @keyframes hwEvaporate {
+      0% { transform: translateY(10px) scale(0.92); opacity: 0; }
+      30% { opacity: 0.9; }
+      100% { transform: translateY(-28px) scale(1.08); opacity: 0; }
+    }
+
+    @keyframes hwDisperse {
+      0%, 100% { transform: scaleX(0.82); opacity: 0.45; }
+      50% { transform: scaleX(1.12); opacity: 0.95; }
+    }
+
+    @keyframes hwCapture {
+      0%, 100% { transform: scale(0.95); opacity: 0.65; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .hw-drop-1 { animation: hwTravelUp 2.4s ease-in-out infinite; }
+    .hw-drop-2 { animation: hwTravelUp 2.4s ease-in-out 0.8s infinite; }
+    .hw-drop-3 { animation: hwTravelUp 2.4s ease-in-out 1.6s infinite; }
+
+    .hw-vapor-1 { animation: hwEvaporate 2.2s ease-out infinite; }
+    .hw-vapor-2 { animation: hwEvaporate 2.2s ease-out 0.7s infinite; }
+    .hw-vapor-3 { animation: hwEvaporate 2.2s ease-out 1.4s infinite; }
+
+    .hw-disperse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hwDisperse 2.4s ease-in-out infinite;
+    }
+
+    .hw-capture {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: hwCapture 2s ease-in-out infinite;
+    }
+
+    /* Nav active link underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background-color: #C8102E;
+      transition: width 220ms ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Offset anchor targets for sticky header */
+    section[id] {
+      scroll-margin-top: 76px;
+    }
+
+    /* Print / PDF Optimization */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 10.5pt;
+      }
+
+      header.sticky,
+      .no-print {
+        display: none !important;
+      }
+
+      .hero-pattern {
+        background: #0B1E3B !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      section {
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+      }
+
+      .print-break-before {
+        page-break-before: always;
+        break-before: page;
+      }
+
+      .shadow-executive,
+      .shadow-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+
+      /* Ensure both catalog columns are visible when printing */
+      .catalog-group {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 selection:bg-isd-navy selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA SUPERIOR EJECUTIVA (STICKY)                                  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+    <div class="h-0.5 w-full bg-gradient-to-r from-isd-navy via-isd-red to-isd-gold"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <!-- Brand / Institutional Title with Official ISD Crest -->
+        <a href="#propuesta" class="flex items-center gap-3 min-w-0 group">
+          <div class="w-10 h-10 rounded-xl bg-[#164A93] flex items-center justify-center shrink-0 border-2 border-isd-gold/80 shadow-sm overflow-hidden transition-transform group-hover:scale-105">
+            <img
+              src="img/escudo-isd.png"
+              alt="Escudo Oficial Instituto San Diego"
+              class="w-full h-full object-cover scale-125"
+            />
+          </div>
+          <div class="min-w-0">
+            <p class="font-display font-bold text-xs sm:text-sm text-isd-navy truncate leading-tight">
+              Propuesta Integral de Indumentaria Escolar
+            </p>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">
+              Instituto San Diego (Wilde)
+            </p>
+          </div>
+        </a>
+
+        <!-- Quick Navigation (Desktop & Landscape Tablet) -->
+        <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold text-slate-600" aria-label="Navegación principal">
+          <a href="#propuesta" class="nav-link hover:text-isd-navy transition-colors py-1">Propuesta</a>
+          <a href="#tejidos" class="nav-link hover:text-isd-navy transition-colors py-1">Tejidos Técnicos</a>
+          <a href="#catalogo-clase" class="nav-link hover:text-isd-navy transition-colors py-1">Uniforme de Clase y Gala</a>
+          <a href="#catalogo-deportivo" class="nav-link hover:text-isd-navy transition-colors py-1">Uniforme Deportivo</a>
+          <a href="#operativo" class="nav-link hover:text-isd-navy transition-colors py-1">Esquema Punto de Venta</a>
+        </nav>
+
+        <!-- Actions: Presentation Mode & Mobile Menu -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="btnFullscreen"
+            type="button"
+            onclick="togglePresentationMode()"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-isd-bg hover:bg-slate-200/70 text-isd-navy text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-isd-navy/30"
+            title="Activar o salir de pantalla completa"
+          >
+            <svg id="iconExpand" class="w-3.5 h-3.5 text-isd-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <svg id="iconCompress" class="w-3.5 h-3.5 text-isd-red hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 14 10 14 10 20"></polyline>
+              <polyline points="20 10 14 10 14 4"></polyline>
+              <line x1="14" y1="10" x2="21" y2="3"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <span id="fullscreenLabel" class="hidden sm:inline">Modo Presentación</span>
+          </button>
+
+          <!-- Tablet/Mobile Nav Toggle -->
+          <button
+            id="btnMobileNav"
+            type="button"
+            onclick="toggleMobileNav()"
+            class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-slate-200 text-isd-navy hover:bg-isd-bg transition-colors"
+            aria-label="Abrir menú de secciones"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tablet/Mobile Dropdown Nav -->
+      <div id="mobileNavMenu" class="hidden lg:hidden pb-3 pt-1 border-t border-slate-100">
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <a href="#propuesta" onclick="closeMobileNav()" class="px-3 py-1.5 rounded-md bg-isd-bg text-isd-navy">Propuesta</a>
+          <a href="#tejidos" onclick="closeMobileNav()" class="px-3 py-1.5 rounded-md bg-isd-bg text-isd-navy">Tejidos Técnicos</a>
+          <a href="#catalogo-clase" onclick="closeMobileNav()" class="px-3 py-1.5 rounded-md bg-isd-bg text-isd-navy">Uniforme de Clase y Gala</a>
+          <a href="#catalogo-deportivo" onclick="closeMobileNav()" class="px-3 py-1.5 rounded-md bg-isd-bg text-isd-navy">Uniforme Deportivo</a>
+          <a href="#operativo" onclick="closeMobileNav()" class="px-3 py-1.5 rounded-md bg-isd-bg text-isd-navy">Esquema Punto de Venta</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. PORTADA EJECUTIVA (HERO SECTION)                                   -->
+    <!-- ===================================================================== -->
+    <section id="propuesta" class="hero-pattern text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center mb-12 pb-10 border-b border-white/10">
+          <!-- Left Column: Main Executive Copy -->
+          <div class="lg:col-span-8">
+            <!-- Top Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-isd-gold/40 backdrop-blur-sm mb-6">
+              <span class="w-2 h-2 rounded-full bg-isd-red"></span>
+              <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-100">
+                Nivel Inicial &bull; Nivel Primario &bull; Nivel Secundario &mdash; Wilde
+              </span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.14] text-white mb-5">
+              Calidad textil superior e imagen institucional unificada para el
+              <span class="text-white border-b-4 border-isd-red pb-0.5">Instituto San Diego</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-base sm:text-lg lg:text-xl text-slate-200/95 leading-relaxed max-w-3xl mb-8 font-normal">
+              Fabricación directa con tejidos técnicos de alto rendimiento y comercialización organizada mediante punto de venta exclusivo para las familias.
+            </p>
+
+            <!-- Identity Strip -->
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-slate-200">
+              <span class="inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-isd-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Fabricantes Directos con Taller Propio de Corte y Confección
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-isd-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Punto de Venta Autorizado en Wilde
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-isd-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Abastecimiento Continuo Todo el Año
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Official Institutional Crest Showcase -->
+          <div class="lg:col-span-4 flex justify-center lg:justify-end">
+            <div class="w-full max-w-xs rounded-2xl bg-white/10 border border-isd-gold/40 backdrop-blur-md p-6 text-center shadow-executive relative overflow-hidden">
+              <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-isd-red via-isd-gold to-isd-red"></div>
+              <div class="w-28 h-28 mx-auto rounded-2xl bg-[#164A93] border-2 border-isd-gold shadow-lg overflow-hidden mb-4 flex items-center justify-center">
+                <img
+                  src="img/escudo-isd.png"
+                  alt="Escudo Oficial del Instituto San Diego"
+                  class="w-full h-full object-cover scale-125"
+                />
+              </div>
+              <p class="font-display font-bold text-base text-white tracking-wide">
+                Instituto San Diego
+              </p>
+              <p class="text-xs text-isd-gold font-semibold uppercase tracking-widest mt-0.5 mb-3">
+                Wilde &bull; Avellaneda
+              </p>
+              <div class="pt-3 border-t border-white/15 grid grid-cols-3 gap-2 text-[11px] text-slate-200">
+                <div class="bg-white/5 rounded-lg py-1.5 px-1">
+                  <span class="block font-bold text-white">Inicial</span>
+                  <span class="text-[10px] text-slate-300">Corvalán 69</span>
+                </div>
+                <div class="bg-white/5 rounded-lg py-1.5 px-1">
+                  <span class="block font-bold text-white">Primaria</span>
+                  <span class="text-[10px] text-slate-300">Brandsen 5871</span>
+                </div>
+                <div class="bg-white/5 rounded-lg py-1.5 px-1">
+                  <span class="block font-bold text-white">Secundaria</span>
+                  <span class="text-[10px] text-slate-300">Brandsen 5970</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Value Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+          <!-- Card 1 -->
+          <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-executive border border-slate-100 relative overflow-hidden hover:-translate-y-0.5 transition-transform">
+            <div class="absolute top-0 left-0 w-full h-1 bg-isd-red"></div>
+            <div class="w-10 h-10 rounded-xl bg-isd-navy text-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <h2 class="font-display font-bold text-lg text-isd-navy mb-2">Fabricación Directa de Taller</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Control integral de moldería, corte, confección y bordado institucional, sin intermediarios ni variaciones de calidad entre partidas.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-executive border border-slate-100 relative overflow-hidden hover:-translate-y-0.5 transition-transform">
+            <div class="absolute top-0 left-0 w-full h-1 bg-isd-gold"></div>
+            <div class="w-10 h-10 rounded-xl bg-isd-navy text-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h2 class="font-display font-bold text-lg text-isd-navy mb-2">Tejidos Técnicos de Alto Rendimiento</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Prendas diseñadas para uso intensivo diario sin deformarse, sin formar pelotitas ni perder la intensidad del azul marino institucional.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-executive border border-slate-100 relative overflow-hidden hover:-translate-y-0.5 transition-transform">
+            <div class="absolute top-0 left-0 w-full h-1 bg-isd-red"></div>
+            <div class="w-10 h-10 rounded-xl bg-isd-navy text-white flex items-center justify-center mb-4 shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+                <path d="m9 16 2 2 4-4"/>
+              </svg>
+            </div>
+            <h2 class="font-display font-bold text-lg text-isd-navy mb-2">Cumplimiento y Prolijidad Garantizada</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Curva completa de talles y reposición permanente para evitar alumnos fuera de reglamento por falta de stock durante el ciclo lectivo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. COMPARADOR INTERACTIVO DE TEJIDOS TÉCNICOS                         -->
+    <!-- ===================================================================== -->
+    <section id="tejidos" class="py-16 lg:py-20 bg-isd-bg border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-isd-red mb-2">
+              <span class="w-5 h-0.5 bg-isd-red"></span>
+              Análisis Técnico para Dirección
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-isd-navy tracking-tight">
+              Comparador Interactivo de Tejidos Técnicos
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Evaluación directa entre la ingeniería textil de nuestro taller y las telas comerciales convencionales utilizadas habitualmente en indumentaria escolar.
+            </p>
+          </div>
+
+          <!-- Block Selector Tabs -->
+          <div class="inline-flex p-1.5 rounded-xl bg-white border border-slate-200 shadow-sm shrink-0 self-start lg:self-auto" role="tablist" aria-label="Bloques de comparación textil">
+            <button
+              id="tabBlockA"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              onclick="selectFabricBlock('A')"
+              class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-isd-navy text-white shadow-sm"
+            >
+              Bloque A &bull; Línea Deportiva
+            </button>
+            <button
+              id="tabBlockB"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              onclick="selectFabricBlock('B')"
+              class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-isd-navy"
+            >
+              Bloque B &bull; Clase, Gala y Abrigo
+            </button>
+          </div>
+        </div>
+
+        <!-- Contextual Callout Banner (Updates per Block) -->
+        <div id="fabricContextBanner" class="mb-8 rounded-2xl bg-isd-navy text-white p-5 sm:p-6 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-isd-red">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5 text-isd-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <div>
+              <h3 id="contextTitle" class="font-display font-bold text-base sm:text-lg text-white">
+                Uso Intensivo en Marzo, Noviembre y Diciembre: 5 días por semana
+              </h3>
+              <p id="contextDesc" class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed">
+                Durante los meses de mayor temperatura, los alumnos utilizan el equipo deportivo todos los días hábiles. La elección del tejido define el confort térmico en el aula y la durabilidad durante todo el año.
+              </p>
+            </div>
+          </div>
+          <span id="contextBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-isd-red text-white text-xs font-bold shrink-0 self-start sm:self-center">
+            Dry Fit Hydrowick
+          </span>
+        </div>
+
+        <!-- Interactive Mode Toggle (Nuestra Propuesta vs Tela Comercial) + Performance Bars -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+          <!-- Left Column: Side-by-Side Comparison Cards (7 cols) -->
+          <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Card: Nuestra Propuesta -->
+            <div
+              id="cardProposal"
+              onclick="selectQualityView('proposal')"
+              class="cursor-pointer rounded-2xl bg-white p-6 border-2 border-isd-navy shadow-executive transition-all relative"
+            >
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-isd-navy text-white text-[11px] font-bold uppercase tracking-wide">
+                  <span class="w-1.5 h-1.5 rounded-full bg-isd-red"></span>
+                  Nuestra Propuesta
+                </span>
+                <span id="proposalActiveIndicator" class="text-[11px] font-bold text-isd-red">Activo en gráfico</span>
+              </div>
+              <h3 id="proposalTitle" class="font-display font-bold text-lg text-isd-navy mb-1">
+                Tejido Técnico de Fábrica
+              </h3>
+              <p id="proposalSubtitle" class="text-xs font-semibold text-slate-500 mb-4">
+                Dry Fit con tecnología Hydrowick
+              </p>
+              <ul id="proposalList" class="space-y-3 text-sm text-slate-700">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+
+            <!-- Card: Tela Comercial Convencional -->
+            <div
+              id="cardConventional"
+              onclick="selectQualityView('conventional')"
+              class="cursor-pointer rounded-2xl bg-white/80 p-6 border border-slate-200 hover:border-slate-300 shadow-card transition-all relative"
+            >
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold uppercase tracking-wide">
+                  Referencia Mercado
+                </span>
+                <span id="conventionalActiveIndicator" class="text-[11px] font-semibold text-slate-400">Clic para comparar</span>
+              </div>
+              <h3 id="conventionalTitle" class="font-display font-bold text-lg text-slate-700 mb-1">
+                Tela Comercial Convencional
+              </h3>
+              <p id="conventionalSubtitle" class="text-xs font-semibold text-slate-500 mb-4">
+                Set de Poliéster común
+              </p>
+              <ul id="conventionalList" class="space-y-3 text-sm text-slate-600">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Animated Performance Metrics (5 cols) -->
+          <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-executive">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-isd-navy">
+                  Índices de Rendimiento Textil
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Seleccione el estándar para visualizar la diferencia técnica
+                </p>
+              </div>
+              <!-- Pill Switcher -->
+              <div class="inline-flex rounded-lg bg-isd-bg p-1 border border-slate-200">
+                <button
+                  id="btnViewProposal"
+                  type="button"
+                  onclick="selectQualityView('proposal')"
+                  class="px-3 py-1 rounded-md text-xs font-bold bg-isd-navy text-white transition-all"
+                >
+                  Fábrica
+                </button>
+                <button
+                  id="btnViewConventional"
+                  type="button"
+                  onclick="selectQualityView('conventional')"
+                  class="px-3 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-isd-navy transition-all"
+                >
+                  Comercial
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 Animated Progress Bars -->
+            <div class="space-y-5">
+              <!-- Metric 1 -->
+              <div>
+                <div class="flex justify-between items-center text-xs sm:text-sm font-semibold mb-1.5">
+                  <span class="text-slate-700">Respirabilidad y Confort</span>
+                  <span id="valMetric1" class="font-display font-bold text-isd-navy">96%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                  <div id="barMetric1" class="perf-bar h-full rounded-full bg-isd-navy" style="width: 96%"></div>
+                </div>
+              </div>
+
+              <!-- Metric 2 -->
+              <div>
+                <div class="flex justify-between items-center text-xs sm:text-sm font-semibold mb-1.5">
+                  <span class="text-slate-700">Resistencia al Uso Diario</span>
+                  <span id="valMetric2" class="font-display font-bold text-isd-navy">95%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                  <div id="barMetric2" class="perf-bar h-full rounded-full bg-isd-navy" style="width: 95%"></div>
+                </div>
+              </div>
+
+              <!-- Metric 3 -->
+              <div>
+                <div class="flex justify-between items-center text-xs sm:text-sm font-semibold mb-1.5">
+                  <span class="text-slate-700">Estabilidad del Color Azul Marino</span>
+                  <span id="valMetric3" class="font-display font-bold text-isd-navy">98%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                  <div id="barMetric3" class="perf-bar h-full rounded-full bg-isd-red" style="width: 98%"></div>
+                </div>
+              </div>
+
+              <!-- Metric 4 -->
+              <div>
+                <div class="flex justify-between items-center text-xs sm:text-sm font-semibold mb-1.5">
+                  <span class="text-slate-700">Durabilidad de Costuras</span>
+                  <span id="valMetric4" class="font-display font-bold text-isd-navy">97%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                  <div id="barMetric4" class="perf-bar h-full rounded-full bg-isd-navy" style="width: 97%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>Evaluación sobre ciclo lectivo completo (marzo–diciembre)</span>
+              <span class="font-semibold text-isd-navy">Norma Interna de Taller</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- CUADRO EXPLICATIVO ANIMADO: TECNOLOGÍA DRY FIT HYDROWICK        -->
+        <!-- =============================================================== -->
+        <div class="mt-10 rounded-3xl bg-white border border-slate-200/90 shadow-executive overflow-hidden">
+          <!-- Header Strip -->
+          <div class="bg-gradient-to-r from-isd-navy via-isd-navy-light to-isd-navy px-6 sm:px-8 lg:px-10 py-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="max-w-3xl">
+              <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-isd-gold mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-isd-red animate-pulse"></span>
+                Ingeniería Textil en Movimiento
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                ¿Cómo funciona la Tecnología Dry Fit Hydrowick?
+              </h3>
+              <p class="mt-1 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Combina telas de secado rápido tipo Dry Fit con tratamiento <strong>Hydrowick</strong> que extrae la humedad de la piel hacia el exterior para evaporarla rápido y mantener estable la temperatura corporal.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-white shrink-0 self-start lg:self-center">
+              <span id="hwActiveStageLabel">Etapa 1 de 4</span>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 lg:p-10">
+            <!-- Horizontal 4-Step Interactive Stepper -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+              <button
+                type="button"
+                onclick="selectHwStep(0)"
+                id="hwStepBtn0"
+                class="text-left p-3.5 rounded-2xl border-2 border-isd-navy bg-isd-bg transition-all flex items-center gap-3 shadow-sm"
+              >
+                <span class="w-8 h-8 rounded-xl bg-isd-red text-white font-display font-bold text-xs flex items-center justify-center shrink-0">01</span>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Etapa 1</p>
+                  <p class="font-display font-bold text-xs sm:text-sm text-isd-navy truncate">Captación</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onclick="selectHwStep(1)"
+                id="hwStepBtn1"
+                class="text-left p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 transition-all flex items-center gap-3"
+              >
+                <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-display font-bold text-xs flex items-center justify-center shrink-0">02</span>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Etapa 2</p>
+                  <p class="font-display font-bold text-xs sm:text-sm text-slate-700 truncate">Transporte Capilar</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onclick="selectHwStep(2)"
+                id="hwStepBtn2"
+                class="text-left p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 transition-all flex items-center gap-3"
+              >
+                <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-display font-bold text-xs flex items-center justify-center shrink-0">03</span>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Etapa 3</p>
+                  <p class="font-display font-bold text-xs sm:text-sm text-slate-700 truncate">Dispersión</p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onclick="selectHwStep(3)"
+                id="hwStepBtn3"
+                class="text-left p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 transition-all flex items-center gap-3"
+              >
+                <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-display font-bold text-xs flex items-center justify-center shrink-0">04</span>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Etapa 4</p>
+                  <p class="font-display font-bold text-xs sm:text-sm text-slate-700 truncate">Evaporación</p>
+                </div>
+              </button>
+            </div>
+
+            <!-- 2-Column Interactive Stage Spotlight + Light Scientific Diagram -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <!-- Left: Active Stage Spotlight Card (5 cols) -->
+              <div class="lg:col-span-5 flex flex-col justify-between bg-isd-bg rounded-2xl p-6 sm:p-7 border border-slate-200/80 h-full">
+                <div>
+                  <div class="flex items-center justify-between gap-3 mb-5">
+                    <span id="hwDetailBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-isd-red-soft text-isd-red text-xs font-bold border border-isd-red/20">
+                      Etapa 1 &bull; Cara Interna
+                    </span>
+                    <span id="hwDetailNum" class="font-display text-3xl font-extrabold text-isd-navy/20">01</span>
+                  </div>
+
+                  <h4 id="hwDetailTitle" class="font-display text-xl sm:text-2xl font-extrabold text-isd-navy mb-3">
+                    Captación Inmediata en la Piel
+                  </h4>
+                  <p id="hwDetailDesc" class="text-sm text-slate-600 leading-relaxed mb-6">
+                    La cara interna de la prenda toma el sudor por contacto directo con la piel antes de que se acumule, evitando la sensación de prenda mojada o pesada.
+                  </p>
+                </div>
+
+                <div>
+                  <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-center gap-3 mb-5">
+                    <div class="w-9 h-9 rounded-lg bg-isd-navy text-white flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4 text-isd-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Resultado en el alumno</p>
+                      <p id="hwDetailBenefit" class="text-xs sm:text-sm font-bold text-isd-navy">Piel seca al instante y sin fricción</p>
+                    </div>
+                  </div>
+
+                  <!-- Manual Stepper Controls -->
+                  <div class="flex items-center justify-between pt-3 border-t border-slate-200/80">
+                    <button
+                      type="button"
+                      onclick="selectHwStep((hwCurrentStep + 3) % 4)"
+                      class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-isd-navy text-xs font-bold text-isd-navy transition-colors"
+                    >
+                      &larr; Anterior
+                    </button>
+                    <div class="flex items-center gap-1.5">
+                      <span id="hwDot0" class="w-2.5 h-2.5 rounded-full bg-isd-red transition-all"></span>
+                      <span id="hwDot1" class="w-2 h-2 rounded-full bg-slate-300 transition-all"></span>
+                      <span id="hwDot2" class="w-2 h-2 rounded-full bg-slate-300 transition-all"></span>
+                      <span id="hwDot3" class="w-2 h-2 rounded-full bg-slate-300 transition-all"></span>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="selectHwStep((hwCurrentStep + 1) % 4)"
+                      class="px-3 py-1.5 rounded-lg bg-isd-navy hover:bg-isd-navy-light text-xs font-bold text-white transition-colors"
+                    >
+                      Siguiente &rarr;
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Light Luminous Scientific Cross-Section (7 cols) -->
+              <div class="lg:col-span-7 rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-6 relative overflow-hidden">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-isd-navy">
+                    Esquema Microscópico del Tejido
+                  </span>
+                  <span class="text-[11px] font-semibold text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full">
+                    Flujo: Piel &rarr; Exterior
+                  </span>
+                </div>
+
+                <svg viewBox="0 0 540 310" class="w-full h-auto" role="img" aria-label="Diagrama animado luminoso del proceso Dry Fit Hydrowick">
+                  <defs>
+                    <pattern id="techGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.7"/>
+                    </pattern>
+                    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FDE6D8"/>
+                      <stop offset="100%" stop-color="#F7D1BA"/>
+                    </linearGradient>
+                    <linearGradient id="airGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#EFF6FF"/>
+                      <stop offset="100%" stop-color="#F8FAFC"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Subtle Blueprint Grid -->
+                  <rect x="0" y="0" width="540" height="310" rx="14" fill="url(#techGrid)"/>
+
+                  <!-- ZONE 4: AIRE EXTERIOR (TOP) -->
+                  <rect id="svgZone3" x="14" y="10" width="330" height="74" rx="12" fill="url(#airGrad)" stroke="#CBD5E1" stroke-width="1.2"/>
+                  <text x="28" y="30" fill="#0B1E3B" font-size="11" font-weight="800">AIRE EXTERIOR</text>
+                  <!-- Animated Vapor Streams -->
+                  <g class="hw-vapor-1" stroke="#0284C7" stroke-width="2.2" fill="none" stroke-linecap="round">
+                    <path d="M110 76 Q104 60 110 46 Q116 32 110 18"/>
+                    <path d="M124 76 Q118 60 124 46 Q130 32 124 18"/>
+                  </g>
+                  <g class="hw-vapor-2" stroke="#0284C7" stroke-width="2.2" fill="none" stroke-linecap="round">
+                    <path d="M190 76 Q184 60 190 46 Q196 32 190 18"/>
+                    <path d="M204 76 Q198 60 204 46 Q210 32 204 18"/>
+                  </g>
+                  <g class="hw-vapor-3" stroke="#0284C7" stroke-width="2.2" fill="none" stroke-linecap="round">
+                    <path d="M270 76 Q264 60 270 46 Q276 32 270 18"/>
+                    <path d="M284 76 Q278 60 284 46 Q290 32 284 18"/>
+                  </g>
+
+                  <!-- ZONE 3: CARA EXTERNA / DISPERSIÓN -->
+                  <rect id="svgZone2" x="14" y="92" width="330" height="44" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+                  <ellipse cx="145" cy="114" rx="55" ry="9" fill="rgba(14, 165, 233, 0.25)" class="hw-disperse"/>
+                  <ellipse cx="255" cy="114" rx="55" ry="9" fill="rgba(14, 165, 233, 0.25)" class="hw-disperse"/>
+                  <text x="28" y="118" fill="#0B1E3B" font-size="10.5" font-weight="700">CARA EXTERNA (DISPERSIÓN)</text>
+
+                  <!-- ZONE 2: MICRO-CANALES CAPILARES (TEJIDO) -->
+                  <rect id="svgZone1" x="14" y="144" width="330" height="84" rx="12" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>
+                  <!-- Microfiber Cross-Section Circles -->
+                  <g fill="#0B1E3B" opacity="0.88">
+                    <circle cx="54" cy="166" r="10"/><circle cx="54" cy="204" r="10"/>
+                    <circle cx="152" cy="166" r="10"/><circle cx="152" cy="204" r="10"/>
+                    <circle cx="236" cy="166" r="10"/><circle cx="236" cy="204" r="10"/>
+                    <circle cx="316" cy="166" r="10"/><circle cx="316" cy="204" r="10"/>
+                  </g>
+                  <!-- Capillary Channels Between Fibers -->
+                  <g stroke="#0284C7" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.55">
+                    <line x1="103" y1="150" x2="103" y2="222"/>
+                    <line x1="194" y1="150" x2="194" y2="222"/>
+                    <line x1="276" y1="150" x2="276" y2="222"/>
+                  </g>
+                  <!-- Animated Moisture Droplets Rising -->
+                  <g class="hw-drop-1">
+                    <path d="M103 184 C103 184 96 194 96 199 A7 7 0 0 0 110 199 C110 194 103 184 103 184Z" fill="#0284C7"/>
+                  </g>
+                  <g class="hw-drop-2">
+                    <path d="M194 184 C194 184 187 194 187 199 A7 7 0 0 0 201 199 C201 194 194 184 194 184Z" fill="#0284C7"/>
+                  </g>
+                  <g class="hw-drop-3">
+                    <path d="M276 184 C276 184 269 194 269 199 A7 7 0 0 0 283 199 C283 194 276 184 276 184Z" fill="#0284C7"/>
+                  </g>
+
+                  <!-- ZONE 1: PIEL Y CARA INTERNA (BOTTOM) -->
+                  <rect id="svgZone0" x="14" y="236" width="330" height="62" rx="12" fill="url(#skinGrad)" stroke="#C8102E" stroke-width="2"/>
+                  <text x="28" y="262" fill="#0B1E3B" font-size="11" font-weight="800">PIEL Y CARA INTERNA</text>
+                  <text x="28" y="279" fill="#475569" font-size="10">Temperatura corporal estable</text>
+                  <circle cx="245" cy="267" r="6" fill="#0284C7" class="hw-capture"/>
+                  <circle cx="275" cy="267" r="5" fill="#38BDF8" class="hw-capture"/>
+                  <circle cx="305" cy="267" r="6" fill="#0284C7" class="hw-capture"/>
+
+                  <!-- RIGHT SIDE FLOATING CALLOUT PILLS (Aligned to Layers) -->
+                  <!-- Callout 4 -->
+                  <g id="svgCallout3" opacity="0.55">
+                    <line x1="344" y1="47" x2="366" y2="47" stroke="#64748B" stroke-width="1.5"/>
+                    <rect x="366" y="26" width="160" height="42" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+                    <text x="378" y="44" fill="#0B1E3B" font-size="10.5" font-weight="800">4. Evaporación</text>
+                    <text x="378" y="59" fill="#64748B" font-size="9.5">Secado rápido al aire</text>
+                  </g>
+
+                  <!-- Callout 3 -->
+                  <g id="svgCallout2" opacity="0.55">
+                    <line x1="344" y1="114" x2="366" y2="114" stroke="#64748B" stroke-width="1.5"/>
+                    <rect x="366" y="93" width="160" height="42" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+                    <text x="378" y="111" fill="#0B1E3B" font-size="10.5" font-weight="800">3. Dispersión</text>
+                    <text x="378" y="126" fill="#64748B" font-size="9.5">Amplía el área de secado</text>
+                  </g>
+
+                  <!-- Callout 2 -->
+                  <g id="svgCallout1" opacity="0.55">
+                    <line x1="344" y1="186" x2="366" y2="186" stroke="#64748B" stroke-width="1.5"/>
+                    <rect x="366" y="165" width="160" height="42" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+                    <text x="378" y="183" fill="#0B1E3B" font-size="10.5" font-weight="800">2. Transporte Capilar</text>
+                    <text x="378" y="198" fill="#64748B" font-size="9.5">Sube por micro-canales</text>
+                  </g>
+
+                  <!-- Callout 1 -->
+                  <g id="svgCallout0" opacity="1">
+                    <line x1="344" y1="267" x2="366" y2="267" stroke="#C8102E" stroke-width="2"/>
+                    <rect x="366" y="246" width="160" height="42" rx="10" fill="#0B1E3B" stroke="#C8102E" stroke-width="1.5"/>
+                    <text x="378" y="264" fill="#FFFFFF" font-size="10.5" font-weight="800">1. Captación</text>
+                    <text x="378" y="279" fill="#CBD5E1" font-size="9.5">Extrae sudor de la piel</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- FICHAS TÉCNICAS DE TEJIDOS (EN PILA / SOLO TEXTO)               -->
+        <!-- =============================================================== -->
+        <div class="mt-12">
+          <div class="mb-6">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-isd-red mb-1.5">
+              <span class="w-4 h-0.5 bg-isd-red"></span>
+              Especificación por Tipo de Tela
+            </span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-isd-navy tracking-tight">
+              Detalle Técnico de Cada Tejido Utilizado
+            </h3>
+            <p class="mt-1 text-xs sm:text-sm text-slate-600">
+              Propiedades textiles seleccionadas específicamente según la exigencia de cada prenda reglamentaria del Instituto San Diego.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- 1. DRY FIT - REMERAS -->
+            <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-isd-navy p-5 sm:p-6 shadow-card">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-bold text-base sm:text-lg text-isd-navy">
+                  DRY FIT &mdash; Remeras
+                </h4>
+                <span class="px-2.5 py-1 rounded-md bg-isd-bg text-isd-navy text-[11px] font-bold uppercase tracking-wide border border-slate-200">
+                  Línea Deportiva &bull; Manga Corta y Larga
+                </span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Tejido técnico de microfibra liviana con tratamiento Hydrowick que capta la transpiración de la piel y la transporta hacia la cara externa de la prenda para acelerar su evaporación. Mantiene la temperatura corporal más estable durante las jornadas de Educación Física y el uso intensivo de 5 días por semana en meses cálidos, con secado rápido tras cada lavado, tacto suave sin fricción y alta resistencia a enganches y decoloración.
+              </p>
+            </div>
+
+            <!-- 2. MICRO PIQUÉ - CHOMBA -->
+            <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-isd-red p-5 sm:p-6 shadow-card">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-bold text-base sm:text-lg text-isd-navy">
+                  MICRO PIQUÉ &mdash; Chomba
+                </h4>
+                <span class="px-2.5 py-1 rounded-md bg-isd-red-soft text-isd-red text-[11px] font-bold uppercase tracking-wide border border-isd-red/20">
+                  Uniforme Diario de Clase
+                </span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Tejido de punto piqué peinado de trama fina, alta densidad y excelente respirabilidad. Aporta una caída prolija y estructurada que no se deforma con el uso escolar diario, mantiene firme la estabilidad dimensional de cuellos y puños tejidos, soporta lavados frecuentes sin perder la intensidad del azul marino institucional y ofrece una base óptima para el bordado de alta definición del escudo.
+              </p>
+            </div>
+
+            <!-- 3. FRISA - BUZOS -->
+            <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-isd-navy p-5 sm:p-6 shadow-card">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-bold text-base sm:text-lg text-isd-navy">
+                  FRISA &mdash; Buzos
+                </h4>
+                <span class="px-2.5 py-1 rounded-md bg-isd-bg text-isd-navy text-[11px] font-bold uppercase tracking-wide border border-slate-200">
+                  Abrigo Escolar Cotidiano
+                </span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Frisa invisible peinada de alto gramaje con interior cardado suave que brinda excelente retención térmica sin resultar pesada ni rígida. Su cara externa compacta reduce el desgaste superficial por el roce constante de mochilas y pupitres, evita el encogimiento irregular tras el lavado y conserva el calce y las costuras reforzadas intactas durante todo el ciclo lectivo.
+              </p>
+            </div>
+
+            <!-- 4. SOFTSHELL - CAMPERA DE ABRIGO -->
+            <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-isd-gold p-5 sm:p-6 shadow-card">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-bold text-base sm:text-lg text-isd-navy">
+                  SOFTSHELL &mdash; Campera de Abrigo Impermeable y Respirable
+                </h4>
+                <span class="px-2.5 py-1 rounded-md bg-isd-bg text-isd-navy text-[11px] font-bold uppercase tracking-wide border border-slate-200">
+                  Protección Climática Invernal
+                </span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Tejido tricapa técnico compuesto por una cara exterior resistente al viento y repelente al agua, una membrana intermedia respirable que evita la condensación interna de humedad y un interior térmico suave al contacto. Permite que el alumno esté protegido frente a lluvia ligera, viento y bajas temperaturas en traslados y patios, conservando libertad de movimiento y presentación sobria reglamentaria.
+              </p>
+            </div>
+
+            <!-- 5. DEPORTIVO FRISADO Y SIN FRISA -->
+            <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-isd-red p-5 sm:p-6 shadow-card">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-bold text-base sm:text-lg text-isd-navy">
+                  DEPORTIVO FRISADO Y SIN FRISA &mdash; Conjunto Deportivo de Invierno y Media Estación
+                </h4>
+                <span class="px-2.5 py-1 rounded-md bg-isd-red-soft text-isd-red text-[11px] font-bold uppercase tracking-wide border border-isd-red/20">
+                  Doble Opción Estacional
+                </span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Tejido deportivo técnico desarrollado en dos variantes complementarias para cubrir todo el calendario escolar: versión <strong>frisada (invierno)</strong> con interior afelpado de abrigo térmico, y versión <strong>sin frisa (media estación)</strong> más liviana y ventilada para primavera y otoño. Ambas mantienen elasticidad controlada, resistencia a la abrasión en rodillas y codos, y unificación exacta del tono azul marino.
+              </p>
+            </div>
+
+            <!-- 6. ALPACUNA - ROPA DE GALA -->
+            <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-isd-navy p-5 sm:p-6 shadow-card">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-display font-bold text-base sm:text-lg text-isd-navy">
+                  ALPACUNA &mdash; Ropa de Gala
+                </h4>
+                <span class="px-2.5 py-1 rounded-md bg-isd-bg text-isd-navy text-[11px] font-bold uppercase tracking-wide border border-slate-200">
+                  Actos Escolares y Presentación Formal
+                </span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Tela plana de sastrería escolar de textura fina, cuerpo firme y caída elegante, especialmente pensada para las prendas de gala y actos institucionales. Se destaca por su alta resistencia al arrugado durante la jornada escolar, fácil planchado, excelente conservación del plisado y estabilidad del color azul marino para una imagen formal impecable en todo momento.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. CATÁLOGO OFICIAL ADAPTADO AL REGLAMENTO DEL INSTITUTO SAN DIEGO    -->
+    <!-- ===================================================================== -->
+    <section id="catalogo" class="py-16 lg:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header + Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-isd-red mb-2">
+              <span class="w-5 h-0.5 bg-isd-red"></span>
+              Especificaciones Reglamentarias
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-isd-navy tracking-tight">
+              Catálogo de Referencia: Diseños Base Adaptables a la Identidad del Instituto
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Fichas técnicas de confección diseñadas bajo los lineamientos estéticos e institucionales del colegio en azul marino, blanco y vivo rojo reglamentario.
+            </p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="inline-flex p-1 rounded-xl bg-isd-bg border border-slate-200 self-start md:self-auto no-print">
+            <button type="button" onclick="filterCatalog('all')" id="catBtnAll" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-isd-navy text-white transition-all">
+              Vista Completa
+            </button>
+            <button type="button" onclick="filterCatalog('clase')" id="catBtnClase" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-isd-navy transition-all">
+              Clase y Gala
+            </button>
+            <button type="button" onclick="filterCatalog('deportivo')" id="catBtnDeportivo" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-isd-navy transition-all">
+              Deportivo
+            </button>
+          </div>
+        </div>
+
+        <!-- SUBSECCIÓN A: UNIFORME DE CLASE Y GALA -->
+        <div id="catalogo-clase" class="catalog-group mb-14">
+          <div class="flex items-center justify-between border-b-2 border-isd-navy/15 pb-3 mb-7">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-7 rounded-sm bg-isd-navy inline-block"></span>
+              <div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-isd-navy">
+                  Uniforme de Clase y Gala
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500">Presentación formal diaria y actos institucionales</p>
+              </div>
+            </div>
+            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-isd-bg text-isd-navy text-xs font-semibold border border-slate-200">
+              5 Prendas Reglamentarias
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Item 1: Chomba Azul Marino -->
+            <article class="group rounded-2xl border border-slate-200 bg-isd-bg overflow-hidden shadow-card hover:shadow-executive transition-all">
+              <div class="p-4 flex items-center justify-center h-80 sm:h-96 overflow-hidden">
+                <img
+                  src="img/chomba-institucional.jpg"
+                  alt="Chomba azul marino institucional del Instituto San Diego"
+                  class="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <!-- Item 2: Polar Escote en V -->
+            <article class="group rounded-2xl border border-slate-200 bg-isd-bg overflow-hidden shadow-card hover:shadow-executive transition-all">
+              <div class="p-4 flex items-center justify-center h-80 sm:h-96 overflow-hidden">
+                <img
+                  src="img/polar-escote-v.jpg"
+                  alt="Polar azul marino escote en V del Instituto San Diego"
+                  class="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <!-- Item 3: Pollera Reglamentaria con Lazo Rojo -->
+            <article class="group rounded-2xl border border-slate-200 bg-isd-bg overflow-hidden shadow-card hover:shadow-executive transition-all">
+              <div class="p-4 flex items-center justify-center h-80 sm:h-96 overflow-hidden">
+                <img
+                  src="img/pollera-lazo-rojo.jpg"
+                  alt="Pollera azul marino reglamentaria con lazo rojo del Instituto San Diego"
+                  class="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <!-- Item 4: Campera de Abrigo Lisa -->
+            <article class="group rounded-2xl border border-slate-200 bg-isd-bg overflow-hidden shadow-card hover:shadow-executive transition-all">
+              <div class="p-4 flex items-center justify-center h-80 sm:h-96 overflow-hidden">
+                <img
+                  src="img/campera-abrigo.jpg"
+                  alt="Campera de abrigo azul marino del Instituto San Diego"
+                  class="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <!-- Item 5: Pantalón de Gala -->
+            <article class="group rounded-2xl border border-slate-200 bg-isd-bg overflow-hidden shadow-card hover:shadow-executive transition-all">
+              <div class="p-4 flex items-center justify-center h-80 sm:h-96 overflow-hidden">
+                <img
+                  src="img/pantalon-gala.jpg"
+                  alt="Pantalón de gala azul marino con vivos rojos laterales y media cintura elastizada a ambos costados"
+                  class="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- SUBSECCIÓN B: UNIFORME DEPORTIVO -->
+        <div id="catalogo-deportivo" class="catalog-group">
+          <div class="flex items-center justify-between border-b-2 border-isd-red/25 pb-3 mb-7">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-7 rounded-sm bg-isd-red inline-block"></span>
+              <div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-isd-navy">
+                  Uniforme Deportivo (Educación Física y Uso Intensivo)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500">Equipamiento técnico de alto desempeño y secado rápido</p>
+              </div>
+            </div>
+            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-isd-red-soft text-isd-red text-xs font-semibold border border-isd-red/20">
+              Tecnología Hydrowick &amp; Frisa Invisible
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Item 1: Remera Técnica Dry Fit Hydrowick -->
+            <article class="group rounded-2xl border border-slate-200 bg-isd-bg overflow-hidden shadow-card hover:shadow-executive transition-all">
+              <div class="p-4 flex items-center justify-center h-80 sm:h-96 overflow-hidden">
+                <img
+                  src="img/remera-dryfit.jpg"
+                  alt="Remera técnica Dry Fit Hydrowick azul marino del Instituto San Diego"
+                  class="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <!-- Item 2: Conjunto Deportivo (Campera y Pantalón) -->
+            <article class="group rounded-2xl border border-slate-200 bg-isd-bg overflow-hidden shadow-card hover:shadow-executive transition-all">
+              <div class="p-4 flex items-center justify-center h-80 sm:h-96 overflow-hidden">
+                <img
+                  src="img/conjunto-deportivo.jpg"
+                  alt="Conjunto deportivo azul marino campera y pantalón del Instituto San Diego"
+                  class="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+
+            <!-- Item 3: Pollera con Calza & Short Deportivo -->
+            <article class="group rounded-2xl border border-slate-200 bg-isd-bg overflow-hidden shadow-card hover:shadow-executive transition-all">
+              <div class="p-4 flex items-center justify-center h-80 sm:h-96 overflow-hidden">
+                <img
+                  src="img/pollera-calza-short.jpg"
+                  alt="Pollera con calza incluida y short deportivo azul marino del Instituto San Diego"
+                  class="w-full h-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. EL BENEFICIO INSTITUCIONAL                                         -->
+    <!-- ===================================================================== -->
+    <section id="beneficio" class="py-16 lg:py-20 bg-isd-navy text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl mb-12">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-isd-red mb-2">
+            <span class="w-5 h-0.5 bg-isd-red"></span>
+            Impacto Directo en la Gestión Escolar
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+            El Beneficio Institucional: &ldquo;Todos los chicos bien vestidos todo el año&rdquo;
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+            Una solución diseñada para acompañar a la Dirección en la uniformidad estética de los tres niveles educativos, eliminando reclamos y desabastecimientos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Benefit 1: Identidad visual homogénea + 3 sedes -->
+          <div class="rounded-2xl bg-white/5 border border-white/15 p-6 sm:p-7 backdrop-blur-sm">
+            <div class="w-11 h-11 rounded-xl bg-isd-red/20 border border-isd-red/40 flex items-center justify-center mb-5 text-white">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2.5">
+              Identidad Visual Homogénea
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Mismo tono exacto de azul marino y matriz de bordado unificada en todas las sedes y niveles del colegio:
+            </p>
+            <ul class="space-y-2 text-xs text-slate-200">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-isd-red shrink-0"></span>
+                <span><strong>Jardín:</strong> Corvalán 69</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-isd-red shrink-0"></span>
+                <span><strong>Primaria:</strong> Brandsen 5871</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-isd-red shrink-0"></span>
+                <span><strong>Secundaria:</strong> Brandsen 5970</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Benefit 2: Talles reales e inclusivos -->
+          <div class="rounded-2xl bg-white/5 border border-white/15 p-6 sm:p-7 backdrop-blur-sm">
+            <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center mb-5 text-white">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2.5">
+              Talles Reales e Inclusivos
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Moldería propia desarrollada integralmente desde <strong>Nivel Inicial hasta 6° año de Secundaria</strong>, respetando la ergonomía de cada etapa de crecimiento.
+            </p>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200">
+              Curva completa y progresiva que garantiza comodidad para todos los alumnos sin adaptaciones improvisadas.
+            </div>
+          </div>
+
+          <!-- Benefit 3: Cero carga administrativa -->
+          <div class="rounded-2xl bg-white/5 border border-white/15 p-6 sm:p-7 backdrop-blur-sm">
+            <div class="w-11 h-11 rounded-xl bg-isd-red/20 border border-isd-red/40 flex items-center justify-center mb-5 text-white">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2.5">
+              Cero Carga Administrativa para el Colegio
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              La administración de stock, reservas, cambios de talle y atención personalizada a las familias se centraliza íntegramente en nuestro <strong>Punto de Venta autorizado en Wilde</strong>.
+            </p>
+            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200">
+              El equipo directivo y administrativo del instituto queda completamente liberado de la operatoria comercial.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. MODELO OPERATIVO: ALIANZA FÁBRICA + PUNTO DE VENTA                 -->
+    <!-- ===================================================================== -->
+    <section id="operativo" class="py-16 lg:py-20 bg-isd-bg border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-isd-red mb-2">
+            Esquema de Trabajo Integrado
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-isd-navy tracking-tight">
+            Modelo Operativo: Alianza Fábrica + Punto de Venta
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Un circuito de 4 etapas coordinadas para asegurar previsibilidad, prueba presencial y reposición ágil durante todo el año escolar.
+          </p>
+        </div>
+
+        <!-- 4-Step Diagram -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          <!-- Step 1 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card relative">
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-9 h-9 rounded-full bg-isd-navy text-white font-display font-bold text-sm flex items-center justify-center">
+                01
+              </span>
+              <svg class="hidden lg:block w-5 h-5 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-isd-navy mb-2">Fábrica</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Producción planificada en taller propio bajo especificaciones técnicas y control de calidad prenda por prenda antes del despacho.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card relative">
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-9 h-9 rounded-full bg-isd-navy text-white font-display font-bold text-sm flex items-center justify-center">
+                02
+              </span>
+              <svg class="hidden lg:block w-5 h-5 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-isd-navy mb-2">Punto de Venta</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Local de cercanía en Wilde para que las familias puedan probar talles cómodamente, recibir asesoramiento y retirar en el acto.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card relative">
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-9 h-9 rounded-full bg-isd-red text-white font-display font-bold text-sm flex items-center justify-center">
+                03
+              </span>
+              <svg class="hidden lg:block w-5 h-5 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-isd-navy mb-2">Jornadas Previas de Talles</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Coordinación ordenada antes del inicio del ciclo lectivo para relevar talles, prever demanda real y evitar aglomeraciones de último momento.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card relative">
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-9 h-9 rounded-full bg-isd-navy text-white font-display font-bold text-sm flex items-center justify-center">
+                04
+              </span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-isd-red">Todo el Año</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-isd-navy mb-2">Abastecimiento Continuo</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Reposición ágil y directa desde nuestro taller durante todo el año escolar ante crecimiento de los alumnos o recambio de prendas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. CIERRE INSTITUCIONAL                                               -->
+    <!-- ===================================================================== -->
+    <section id="cierre" class="py-16 lg:py-20 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-isd-bg border border-slate-200 p-8 sm:p-10 lg:p-12 shadow-executive relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-isd-navy via-isd-red to-isd-gold"></div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="max-w-2xl">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl bg-[#164A93] border-2 border-isd-gold shadow-sm overflow-hidden shrink-0">
+                  <img
+                    src="img/escudo-isd.png"
+                    alt="Escudo Oficial Instituto San Diego"
+                    class="w-full h-full object-cover scale-125"
+                  />
+                </div>
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-isd-red">
+                  Compromiso de Calidad Textil &bull; Instituto San Diego
+                </span>
+              </div>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-isd-navy tracking-tight mb-4">
+                A disposición de la Dirección del Instituto San Diego
+              </h2>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+                Reafirmamos nuestro compromiso de sostener los más altos estándares de confección, estabilidad de color y disponibilidad permanente para toda la comunidad educativa de Wilde.
+              </p>
+              <div class="p-4 rounded-xl bg-white border border-slate-200 text-sm text-isd-navy font-medium flex items-start gap-3 shadow-sm">
+                <svg class="w-5 h-5 text-isd-red shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                <span>
+                  <strong>Entrega Digital Gratuita y Exhibición de Muestrario:</strong> Ponemos a disposición de la Dirección, de forma totalmente gratuita, las especificaciones de <strong>tejidos y bosquejos digitales</strong> de cada prenda. Asimismo, acercamos en reunión nuestro <strong>muestrario físico de tejidos</strong> para su evaluación táctil y visual (exhibición presencial únicamente; el muestrario físico no se entrega).
+                </span>
+              </div>
+            </div>
+
+            <!-- Print / PDF Action -->
+            <div class="flex flex-col gap-3 shrink-0 no-print">
+              <button
+                type="button"
+                onclick="window.print()"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-isd-navy hover:bg-isd-navy-light text-white font-display font-bold text-sm shadow-executive transition-all focus:outline-none focus:ring-2 focus:ring-isd-navy/40 border border-isd-gold/30"
+              >
+                <svg class="w-4 h-4 text-isd-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Imprimir / Guardar en PDF
+              </button>
+              <span class="text-[11px] text-slate-500 text-center">
+                Formato optimizado para documento ejecutivo
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-isd-navy-dark text-slate-400 py-7 border-t border-isd-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 rounded-lg bg-[#164A93] border border-isd-gold/70 overflow-hidden shrink-0">
+          <img
+            src="img/escudo-isd.png"
+            alt="Escudo Instituto San Diego"
+            class="w-full h-full object-cover scale-125"
+          />
+        </div>
+        <p>
+          Propuesta Integral de Indumentaria Escolar &mdash; <span class="text-white font-semibold">Instituto San Diego (Wilde, Avellaneda)</span>
+        </p>
+      </div>
+      <p>
+        Fabricación Directa de Taller &bull; Punto de Venta Autorizado en Wilde
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT PURO (INTERACTIVIDAD DE LA PRESENTACIÓN)                   -->
+  <!-- ===================================================================== -->
+  <script>
+    // Data for the Interactive Fabric Comparator
+    const fabricData = {
+      A: {
+        contextTitle: 'Uso Intensivo en Marzo, Noviembre y Diciembre: 5 días por semana',
+        contextDesc: 'Durante los meses de mayor temperatura, los alumnos utilizan el equipo deportivo los 5 días de la semana. La tecnología textil define la frescura en clase, el secado entre lavados y la presencia del uniforme.',
+        contextBadge: 'Dry Fit Hydrowick',
+        proposal: {
+          title: 'Tejido Técnico de Fábrica',
+          subtitle: 'Combina telas de secado rápido tipo Dry Fit con tratamiento Hydrowick',
+          points: [
+            'Tratamiento Hydrowick que saca la humedad de la piel hacia el exterior de la prenda para evaporarla rápido, manteniendo la temperatura corporal más estable.',
+            'Secado rápido entre lavados diarios (ideal para el uso 5 días seguidos en meses cálidos).',
+            'Suavidad superior al tacto, sin fricción ni irritación en la piel.',
+            'Alta resistencia a enganches y conservación intacta del azul marino y escudos tras decenas de lavados.'
+          ],
+          metrics: [96, 95, 98, 97]
+        },
+        conventional: {
+          title: 'Tela Comercial Convencional',
+          subtitle: 'Set de Poliéster común',
+          points: [
+            'Retiene calor y humedad corporal en jornadas de alta temperatura.',
+            'Sensación rígida o áspera que genera fricción durante la actividad física.',
+            'Propensa a enganches prematuros por roce con bancos, mochilas o césped.',
+            'Decoloración progresiva del azul marino y pérdida de nitidez en estampas o escudos.'
+          ],
+          metrics: [48, 55, 52, 60]
+        }
+      },
+      B: {
+        contextTitle: 'Presentación Formal y Abrigo: Estabilidad y Cero Pelotitas',
+        contextDesc: 'Las prendas de Clase, Gala y Abrigo representan la imagen diaria del colegio. Nuestros tejidos peinados de alta densidad mantienen su estructura original durante todo el ciclo lectivo.',
+        contextBadge: 'Piqué Peinado • Polar Anti-Peeling • Frisa Invisible',
+        proposal: {
+          title: 'Tejido Técnico de Fábrica',
+          subtitle: 'Piqué Peinado de Alta Densidad, Polar Anti-Peeling y Frisa Invisible Peinada',
+          points: [
+            'Tratamiento anti-peeling real en el polar azul escote en "V" y buzos: no forma pelotitas.',
+            'Estabilidad dimensional garantizada en cuellos y puños de chombas tras lavados frecuentes.',
+            'Frisa invisible peinada de interior suave que conserva el calor sin abultar.',
+            'Costuras reforzadas de seguridad en zonas de mayor tracción y uso escolar.'
+          ],
+          metrics: [92, 96, 98, 98]
+        },
+        conventional: {
+          title: 'Tela Comercial Convencional',
+          subtitle: 'Mezclas económicas estándar',
+          points: [
+            'Aparición temprana de pelotitas (peeling) en zonas de roce como mangas y espalda.',
+            'Cuellos de chomba que se estiran, ondulan o pierden firmeza en pocas semanas.',
+            'Encogimiento irregular tras los primeros lavados y pérdida de cuerpo en el tejido.',
+            'Costuras simples propensas a abrirse ante el tironeo diario.'
+          ],
+          metrics: [54, 50, 49, 52]
+        }
+      }
+    };
+
+    let currentBlock = 'A';
+    let currentView = 'proposal'; // 'proposal' | 'conventional'
+
+    function renderComparator() {
+      const data = fabricData[currentBlock];
+
+      // Update context banner
+      document.getElementById('contextTitle').textContent = data.contextTitle;
+      document.getElementById('contextDesc').textContent = data.contextDesc;
+      document.getElementById('contextBadge').textContent = data.contextBadge;
+
+      // Update Block Tabs
+      const tabA = document.getElementById('tabBlockA');
+      const tabB = document.getElementById('tabBlockB');
+      if (currentBlock === 'A') {
+        tabA.className = 'px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-isd-navy text-white shadow-sm';
+        tabA.setAttribute('aria-selected', 'true');
+        tabB.className = 'px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-isd-navy';
+        tabB.setAttribute('aria-selected', 'false');
+      } else {
+        tabB.className = 'px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-isd-navy text-white shadow-sm';
+        tabB.setAttribute('aria-selected', 'true');
+        tabA.className = 'px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-isd-navy';
+        tabA.setAttribute('aria-selected', 'false');
+      }
+
+      // Populate Proposal Card
+      document.getElementById('proposalTitle').textContent = data.proposal.title;
+      document.getElementById('proposalSubtitle').textContent = data.proposal.subtitle;
+      document.getElementById('proposalList').innerHTML = data.proposal.points.map(pt => `
+        <li class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-isd-red shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>${pt}</span>
+        </li>
+      `).join('');
+
+      // Populate Conventional Card
+      document.getElementById('conventionalTitle').textContent = data.conventional.title;
+      document.getElementById('conventionalSubtitle').textContent = data.conventional.subtitle;
+      document.getElementById('conventionalList').innerHTML = data.conventional.points.map(pt => `
+        <li class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-slate-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span>${pt}</span>
+        </li>
+      `).join('');
+
+      // Update Card Highlight & Metrics
+      const cardProp = document.getElementById('cardProposal');
+      const cardConv = document.getElementById('cardConventional');
+      const btnProp = document.getElementById('btnViewProposal');
+      const btnConv = document.getElementById('btnViewConventional');
+      const indProp = document.getElementById('proposalActiveIndicator');
+      const indConv = document.getElementById('conventionalActiveIndicator');
+
+      const activeMetrics = currentView === 'proposal' ? data.proposal.metrics : data.conventional.metrics;
+
+      if (currentView === 'proposal') {
+        cardProp.className = 'cursor-pointer rounded-2xl bg-white p-6 border-2 border-isd-navy shadow-executive transition-all relative';
+        cardConv.className = 'cursor-pointer rounded-2xl bg-white/80 p-6 border border-slate-200 hover:border-slate-300 shadow-card transition-all relative';
+        btnProp.className = 'px-3 py-1 rounded-md text-xs font-bold bg-isd-navy text-white transition-all';
+        btnConv.className = 'px-3 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-isd-navy transition-all';
+        indProp.textContent = 'Activo en gráfico';
+        indProp.className = 'text-[11px] font-bold text-isd-red';
+        indConv.textContent = 'Clic para comparar';
+        indConv.className = 'text-[11px] font-semibold text-slate-400';
+      } else {
+        cardConv.className = 'cursor-pointer rounded-2xl bg-white p-6 border-2 border-slate-500 shadow-executive transition-all relative';
+        cardProp.className = 'cursor-pointer rounded-2xl bg-white/85 p-6 border border-slate-200 hover:border-isd-navy/40 shadow-card transition-all relative';
+        btnConv.className = 'px-3 py-1 rounded-md text-xs font-bold bg-slate-700 text-white transition-all';
+        btnProp.className = 'px-3 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-isd-navy transition-all';
+        indConv.textContent = 'Activo en gráfico';
+        indConv.className = 'text-[11px] font-bold text-slate-700';
+        indProp.textContent = 'Clic para ver propuesta';
+        indProp.className = 'text-[11px] font-semibold text-slate-400';
+      }
+
+      // Animate 4 bars
+      activeMetrics.forEach((val, idx) => {
+        const num = idx + 1;
+        const bar = document.getElementById(`barMetric${num}`);
+        const label = document.getElementById(`valMetric${num}`);
+        bar.style.width = `${val}%`;
+        label.textContent = `${val}%`;
+
+        if (currentView === 'proposal') {
+          bar.className = `perf-bar h-full rounded-full ${num === 3 ? 'bg-isd-red' : 'bg-isd-navy'}`;
+          label.className = 'font-display font-bold text-isd-navy';
+        } else {
+          bar.className = 'perf-bar h-full rounded-full bg-slate-400';
+          label.className = 'font-display font-bold text-slate-600';
+        }
+      });
+    }
+
+    function selectFabricBlock(block) {
+      currentBlock = block;
+      renderComparator();
+    }
+
+    function selectQualityView(view) {
+      currentView = view;
+      renderComparator();
+    }
+
+    // Catalog Filter
+    function filterCatalog(category) {
+      const claseEl = document.getElementById('catalogo-clase');
+      const depEl = document.getElementById('catalogo-deportivo');
+
+      const btnAll = document.getElementById('catBtnAll');
+      const btnClase = document.getElementById('catBtnClase');
+      const btnDep = document.getElementById('catBtnDeportivo');
+
+      const baseClass = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-isd-navy transition-all';
+      const activeClass = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-isd-navy text-white transition-all';
+
+      btnAll.className = category === 'all' ? activeClass : baseClass;
+      btnClase.className = category === 'clase' ? activeClass : baseClass;
+      btnDep.className = category === 'deportivo' ? activeClass : baseClass;
+
+      if (category === 'all') {
+        claseEl.classList.remove('hidden');
+        depEl.classList.remove('hidden');
+      } else if (category === 'clase') {
+        claseEl.classList.remove('hidden');
+        depEl.classList.add('hidden');
+      } else {
+        claseEl.classList.add('hidden');
+        depEl.classList.remove('hidden');
+      }
+    }
+
+    // Presentation Mode (Fullscreen)
+    function togglePresentationMode() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          // Graceful fallback if browser blocks fullscreen
+        });
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const isFs = Boolean(document.fullscreenElement);
+      document.getElementById('iconExpand').classList.toggle('hidden', isFs);
+      document.getElementById('iconCompress').classList.toggle('hidden', !isFs);
+      document.getElementById('fullscreenLabel').textContent = isFs ? 'Salir Presentación' : 'Modo Presentación';
+    });
+
+    // Mobile/Tablet Menu
+    function toggleMobileNav() {
+      document.getElementById('mobileNavMenu').classList.toggle('hidden');
+    }
+    function closeMobileNav() {
+      document.getElementById('mobileNavMenu').classList.add('hidden');
+    }
+
+    // Active Navigation Highlight on Scroll
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = ['propuesta', 'tejidos', 'catalogo-clase', 'catalogo-deportivo', 'operativo']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 110;
+      let currentId = 'propuesta';
+      sections.forEach(sec => {
+        if (!sec.classList.contains('hidden') && sec.offsetTop <= scrollPos) {
+          currentId = sec.id;
+        }
+      });
+      navLinks.forEach(link => {
+        const target = link.getAttribute('href').replace('#', '');
+        link.classList.toggle('active', target === currentId);
+        link.classList.toggle('text-isd-navy', target === currentId);
+      });
+    }, { passive: true });
+
+    // Hydrowick 4-Stage Interactive Diagram
+    const hwStages = [
+      {
+        label: 'Etapa 1 de 4',
+        badge: 'Etapa 1 • Cara Interna',
+        num: '01',
+        title: 'Captación Inmediata en la Piel',
+        desc: 'La cara interna de la prenda toma el sudor por contacto directo con la piel antes de que se acumule, evitando la sensación de prenda mojada o pesada.',
+        benefit: 'Piel seca al instante y sin fricción'
+      },
+      {
+        label: 'Etapa 2 de 4',
+        badge: 'Etapa 2 • Micro-Canales',
+        num: '02',
+        title: 'Transporte Capilar Activo',
+        desc: 'La humedad asciende por los micro-canales entre filamentos de microfibra mediante tensión superficial, sin retener líquido en el interior del tejido.',
+        benefit: 'Cero acumulación de sudor en la tela'
+      },
+      {
+        label: 'Etapa 3 de 4',
+        badge: 'Etapa 3 • Cara Externa',
+        num: '03',
+        title: 'Dispersión Superficial Amplia',
+        desc: 'Al llegar a la cara externa, la gota se expande en una película amplia y muy fina que multiplica el área de contacto con el aire.',
+        benefit: 'Secado hasta 3 veces más rápido'
+      },
+      {
+        label: 'Etapa 4 de 4',
+        badge: 'Etapa 4 • Aire Exterior',
+        num: '04',
+        title: 'Evaporación Rápida y Temperatura Estable',
+        desc: 'Mayor superficie expuesta acelera la evaporación al aire: la prenda se seca rápido y mantiene la temperatura corporal más estable durante toda la jornada.',
+        benefit: 'Confort térmico todo el día'
+      }
+    ];
+    let hwCurrentStep = 0;
+    let hwInterval = null;
+
+    function renderHwStep(stepIdx) {
+      hwCurrentStep = stepIdx;
+      const st = hwStages[stepIdx];
+
+      const stageLabel = document.getElementById('hwActiveStageLabel');
+      if (stageLabel) stageLabel.textContent = st.label;
+
+      const dBadge = document.getElementById('hwDetailBadge');
+      const dNum = document.getElementById('hwDetailNum');
+      const dTitle = document.getElementById('hwDetailTitle');
+      const dDesc = document.getElementById('hwDetailDesc');
+      const dBenefit = document.getElementById('hwDetailBenefit');
+      if (dBadge) dBadge.textContent = st.badge;
+      if (dNum) dNum.textContent = st.num;
+      if (dTitle) dTitle.textContent = st.title;
+      if (dDesc) dDesc.textContent = st.desc;
+      if (dBenefit) dBenefit.textContent = st.benefit;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`hwStepBtn${i}`);
+        if (btn) {
+          const badge = btn.querySelector('span');
+          const subLabel = btn.querySelector('p:first-child');
+          const mainLabel = btn.querySelector('p:last-child');
+          if (i === stepIdx) {
+            btn.className = 'text-left p-3.5 rounded-2xl border-2 border-isd-navy bg-isd-bg transition-all flex items-center gap-3 shadow-sm';
+            if (badge) badge.className = 'w-8 h-8 rounded-xl bg-isd-red text-white font-display font-bold text-xs flex items-center justify-center shrink-0';
+            if (subLabel) subLabel.className = 'text-[10px] font-bold uppercase tracking-wider text-isd-red';
+            if (mainLabel) mainLabel.className = 'font-display font-bold text-xs sm:text-sm text-isd-navy truncate';
+          } else {
+            btn.className = 'text-left p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 transition-all flex items-center gap-3';
+            if (badge) badge.className = 'w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-display font-bold text-xs flex items-center justify-center shrink-0';
+            if (subLabel) subLabel.className = 'text-[10px] font-bold uppercase tracking-wider text-slate-400';
+            if (mainLabel) mainLabel.className = 'font-display font-bold text-xs sm:text-sm text-slate-700 truncate';
+          }
+        }
+
+        const dot = document.getElementById(`hwDot${i}`);
+        if (dot) {
+          dot.className = i === stepIdx
+            ? 'w-5 h-2 rounded-full bg-isd-red transition-all'
+            : 'w-2 h-2 rounded-full bg-slate-300 transition-all';
+        }
+
+        const callout = document.getElementById(`svgCallout${i}`);
+        if (callout) {
+          const line = callout.querySelector('line');
+          const rect = callout.querySelector('rect');
+          const texts = callout.querySelectorAll('text');
+          const isActive = i === stepIdx;
+          callout.setAttribute('opacity', isActive ? '1' : '0.55');
+          if (line) {
+            line.setAttribute('stroke', isActive ? '#C8102E' : '#64748B');
+            line.setAttribute('stroke-width', isActive ? '2' : '1.5');
+          }
+          if (rect) {
+            rect.setAttribute('fill', isActive ? '#0B1E3B' : '#FFFFFF');
+            rect.setAttribute('stroke', isActive ? '#C8102E' : '#CBD5E1');
+            rect.setAttribute('stroke-width', isActive ? '1.5' : '1');
+          }
+          if (texts[0]) texts[0].setAttribute('fill', isActive ? '#FFFFFF' : '#0B1E3B');
+          if (texts[1]) texts[1].setAttribute('fill', isActive ? '#CBD5E1' : '#64748B');
+        }
+      }
+
+      const zoneHighlight = [
+        { id: 'svgZone0', activeStroke: '#C8102E', idleStroke: '#E2A98A' },
+        { id: 'svgZone1', activeStroke: '#0B1E3B', idleStroke: '#94A3B8' },
+        { id: 'svgZone2', activeStroke: '#0284C7', idleStroke: '#94A3B8' },
+        { id: 'svgZone3', activeStroke: '#0284C7', idleStroke: '#CBD5E1' }
+      ];
+      zoneHighlight.forEach((z, idx) => {
+        const el = document.getElementById(z.id);
+        if (!el) return;
+        const isActive = idx === stepIdx;
+        el.setAttribute('stroke', isActive ? z.activeStroke : z.idleStroke);
+        el.setAttribute('stroke-width', isActive ? '2.2' : '1.2');
+      });
+    }
+
+    function selectHwStep(stepIdx) {
+      renderHwStep(stepIdx);
+      if (hwInterval) clearInterval(hwInterval);
+      hwInterval = setInterval(() => {
+        renderHwStep((hwCurrentStep + 1) % 4);
+      }, 3200);
+    }
+
+    // Initialize Comparator & Hydrowick Animation on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderComparator();
+      selectHwStep(0);
+    });
+  </script>
+</body>
+</html>
